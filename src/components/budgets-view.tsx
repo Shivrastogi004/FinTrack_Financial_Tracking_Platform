@@ -3,6 +3,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useAppContext } from '@/context/app-context';
+import { spendingByCategory as getSpendingByCategory } from '@/lib/money';
 import type { Budget } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,14 +31,7 @@ export default function BudgetsView() {
   const [open, setOpen] = useState(false);
   const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
 
-  const spendingByCategory = useMemo(() => {
-    return transactions.reduce((acc, t) => {
-        if (t.amount > 0) { // Only count expenses
-            acc[t.category] = (acc[t.category] || 0) + t.amount;
-        }
-        return acc;
-    }, {} as Record<string, number>);
-  }, [transactions]);
+  const spendingByCategory = useMemo(() => getSpendingByCategory(transactions), [transactions]);
 
   const handleOpenDialog = (budget: Budget | null = null) => {
     setEditingBudget(budget);

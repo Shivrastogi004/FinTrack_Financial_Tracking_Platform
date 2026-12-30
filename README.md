@@ -205,6 +205,15 @@ To get a local copy up and running, follow these simple steps.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+
+## Tests
+
+```bash
+npm test
+```
+
+The money rules live in [`src/lib/money.ts`](src/lib/money.ts), separate from React and Firebase, so they can be tested on their own. The tests cover recurring payments, month ends, totals, budgets by category and savings goals.
+
 ## ☁️ Deployment
 
 This application is configured for easy deployment with [**Firebase App Hosting**](https://firebase.google.com/docs/app-hosting). Connect your repository and deploy with just a few clicks.

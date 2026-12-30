@@ -3,6 +3,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useAppContext } from '@/context/app-context';
+import { posted } from '@/lib/money';
 import type { Transaction } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { format } from 'date-fns';
@@ -45,7 +46,7 @@ export default function TransactionsView() {
   }, [transactions]);
 
   const filteredTransactions = useMemo(() => {
-    const nonMasterRecurring = sortedTransactions.filter(t => !t.isRecurring);
+    const nonMasterRecurring = posted(sortedTransactions);
     if (categoryFilter === 'All') return nonMasterRecurring;
     return nonMasterRecurring.filter(t => t.category === categoryFilter);
   }, [sortedTransactions, categoryFilter]);
@@ -62,7 +63,7 @@ export default function TransactionsView() {
     const headers = ['ID', 'Date', 'Merchant', 'Amount', 'Category'];
     const csvContent = [
       headers.join(','),
-      ...transactions.map(t => 
+      ...posted(transactions).map(t => 
         [
           t.id,
           format(new Date(t.date), 'yyyy-MM-dd'),

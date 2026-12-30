@@ -3,6 +3,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useAppContext } from '@/context/app-context';
+import { posted, spendingByCategory as getSpendingByCategory, totals } from '@/lib/money';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -21,21 +22,13 @@ import type { GetFinancialHealthOutput } from '@/ai/flows/get-financial-health';
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#00C49F', '#FFBB28'];
 
 export default function DashboardView() {
-  const { transactions, budgets, goals, totalSavings } = useAppContext();
+  const { transactions: allTransactions, budgets, goals, totalSavings } = useAppContext();
+  const transactions = useMemo(() => posted(allTransactions), [allTransactions]);
   const [healthAnalysis, setHealthAnalysis] = useState<GetFinancialHealthOutput | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-  const spendingByCategory = useMemo(() => {
-    return transactions
-      .filter(t => t.amount > 0)
-      .reduce((acc, t) => {
-        acc[t.category] = (acc[t.category] || 0) + t.amount;
-        return acc;
-      }, {} as Record<string, number>);
-  }, [transactions]);
-  
-  const totalSpending = useMemo(() => Object.values(spendingByCategory).reduce((sum, amount) => sum + amount, 0), [spendingByCategory]);
-  const totalIncome = useMemo(() => transactions.filter(t => t.amount < 0).reduce((sum, t) => sum + Math.abs(t.amount), 0), [transactions]);
+  const spendingByCategory = useMemo(() => getSpendingByCategory(transactions), [transactions]);
+  const { spending: totalSpending, income: totalIncome } = useMemo(() => totals(transactions), [transactions]);
   const netFlow = useMemo(() => totalIncome - totalSpending, [totalIncome, totalSpending]);
   
   const spendingPieChartData = useMemo(() => {
