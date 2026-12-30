@@ -1,5 +1,7 @@
 # 💸 FinTrack: AI-Powered Personal Finance for Students
 
+**[Open the live demo](https://fin-track-financial-tracking-platfo.vercel.app)**
+
 <p align="center">
   <img src="assests/Home_page.png" data-ai-hint="app screenshot" />
   
@@ -172,8 +174,8 @@ To get a local copy up and running, follow these simple steps.
 
 1. **Clone the repository:**
    ```sh
-   git clone https://github.com/your-username/fintrack.git
-   cd fintrack
+   git clone https://github.com/Shivrastogi004/FinTrack_Financial_Tracking_Platform.git
+   cd FinTrack_Financial_Tracking_Platform
    ```
 
 2. **Install NPM packages:**
